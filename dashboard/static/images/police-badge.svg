@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240">
+  <!-- Shield -->
+  <defs>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a3d5c;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0d1f2d;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="starGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#d4af37;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f0d156;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Shield shape -->
+  <path d="M 100 10 L 30 50 L 30 120 Q 30 180 100 220 Q 170 180 170 120 L 170 50 Z" fill="url(#shieldGrad)" stroke="#d4af37" stroke-width="2"/>
+  
+  <!-- Star in center -->
+  <g transform="translate(100, 90)">
+    <polygon points="0,-40 12,-12 40,-12 25,5 35,35 0,18 -35,35 -25,5 -40,-12 -12,-12" fill="url(#starGrad)"/>
+  </g>
+  
+  <!-- Text -->
+  <text x="100" y="160" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="white">POLICE</text>
+  <text x="100" y="185" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="#d4af37">DEPT</text>
+</svg>

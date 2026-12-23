@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Crime Prediction (Yearly Trend)</h3>
+
+<form method="get" class="mb-3">
+  <div class="row g-2 align-items-center">
+    <div class="col-auto">
+      <label for="city" class="col-form-label">City</label>
+    </div>
+    <div class="col-auto">
+      <select name="city" id="city" class="form-select">
+        {% for c in cities %}
+        <option value="{{ c }}" {% if c == selected %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-auto">
+      <button class="btn btn-primary">Show</button>
+    </div>
+  </div>
+</form>
+
+<canvas id="trendChart" width="800" height="400"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = {{ chart_data.labels|safe }};
+const values = {{ chart_data.values|safe }};
+const ctx = document.getElementById('trendChart').getContext('2d');
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Crime Count',
+            data: values,
+            borderColor: 'rgb(255,99,132)',
+            tension: 0.1
+        }]
+    }
+});
+</script>
+
+{% endblock %}

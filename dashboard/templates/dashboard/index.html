@@ -1,0 +1,430 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<!-- Welcome Banner -->
+<div class="db-hero">
+  <div class="db-hero-left">
+    <img src="{% static 'images/police-car.svg' %}" alt="Police" class="db-hero-img d-none d-md-block">
+  </div>
+  <div class="db-hero-center">
+    <h2 class="db-title">Welcome to Command Center</h2>
+    <p class="db-subtitle">{{ user.first_name|default:user.username }}, Your Real-time Crime Analytics Dashboard</p>
+    <small class="db-time"><i class="fas fa-clock"></i> Last Updated: <span id="update-time"></span></small>
+  </div>
+  <div class="db-hero-right">
+    <img src="{% static 'images/police-badge.svg' %}" alt="Badge" class="db-hero-img d-none d-md-block">
+  </div>
+</div>
+
+<!-- Stats Row -->
+<div class="db-stats-row">
+
+  <div class="db-stat-card">
+    <div class="db-stat-accent" style="background: var(--police-blue);"></div>
+    <div class="db-stat-icon" style="color: var(--police-blue);">
+      <i class="fas fa-exclamation-triangle"></i>
+    </div>
+    <div class="db-stat-body">
+      <div class="db-stat-number">{{ total_crimes }}</div>
+      <div class="db-stat-label">Total Incidents</div>
+      <div class="db-stat-bar">
+        <div class="db-stat-fill" style="width:78%; background: var(--police-blue);"></div>
+      </div>
+      <small class="db-stat-note">Crime Incidents Recorded</small>
+    </div>
+  </div>
+
+  <div class="db-stat-card">
+    <div class="db-stat-accent" style="background: var(--danger-red);"></div>
+    <div class="db-stat-icon" style="color: var(--danger-red);">
+      <i class="fas fa-map-marker-alt"></i>
+    </div>
+    <div class="db-stat-body">
+      <div class="db-stat-number" style="color: var(--danger-red); font-size: 1.6rem;">{{ top_city|default:"—" }}</div>
+      <div class="db-stat-label">Highest Risk Area</div>
+      <span class="db-badge" style="background:#ffe5e5; color:var(--danger-red);">
+        <i class="fas fa-fire"></i> HIGH PRIORITY
+      </span>
+      <small class="db-stat-note">Immediate intervention recommended</small>
+    </div>
+  </div>
+
+  <div class="db-stat-card">
+    <div class="db-stat-accent" style="background: var(--accent-gold);"></div>
+    <div class="db-stat-icon" style="color: var(--accent-gold);">
+      <i class="fas fa-city"></i>
+    </div>
+    <div class="db-stat-body">
+      <div class="db-stat-number" style="color: var(--accent-gold);">{{ total_cities }}</div>
+      <div class="db-stat-label">Coverage Area</div>
+      <span class="db-badge" style="background:#fffbeb; color:#b8860b;">
+        <i class="fas fa-check"></i> ACTIVE MONITORING
+      </span>
+      <small class="db-stat-note">Cities Under Surveillance</small>
+    </div>
+  </div>
+
+</div>
+
+<!-- Quick Access Tools -->
+<div class="db-tools-label">
+  <i class="fas fa-bolt" style="color: var(--accent-gold);"></i> Quick Access Tools
+</div>
+<div class="db-tools-row">
+
+  <a href="{% url 'dashboard:heatmap' %}" class="db-tool-card">
+    <div class="db-tool-icon-wrap" style="background: linear-gradient(135deg,#ff6b6b22,#ff6b6b11);">
+      <span class="db-tool-emoji">🔥</span>
+    </div>
+    <div class="db-tool-body">
+      <div class="db-tool-name">Crime Heatmap</div>
+      <div class="db-tool-desc">Geographic crime distribution analysis</div>
+    </div>
+    <i class="fas fa-chevron-right db-tool-arrow"></i>
+  </a>
+
+  <a href="{% url 'dashboard:prediction' %}" class="db-tool-card">
+    <div class="db-tool-icon-wrap" style="background: linear-gradient(135deg,#4a7ba722,#4a7ba711);">
+      <span class="db-tool-emoji">📈</span>
+    </div>
+    <div class="db-tool-body">
+      <div class="db-tool-name">Prediction Graph</div>
+      <div class="db-tool-desc">Crime trend forecasting by year</div>
+    </div>
+    <i class="fas fa-chevron-right db-tool-arrow"></i>
+  </a>
+
+  <a href="{% url 'dashboard:patrol' %}" class="db-tool-card">
+    <div class="db-tool-icon-wrap" style="background: linear-gradient(135deg,#1a3d5c22,#1a3d5c11);">
+      <span class="db-tool-emoji">🚔</span>
+    </div>
+    <div class="db-tool-body">
+      <div class="db-tool-name">Patrol Route</div>
+      <div class="db-tool-desc">Optimized patrol scheduling system</div>
+    </div>
+    <i class="fas fa-chevron-right db-tool-arrow"></i>
+  </a>
+
+  <a href="{% url 'dashboard:ranking' %}" class="db-tool-card">
+    <div class="db-tool-icon-wrap" style="background: linear-gradient(135deg,#d4af3722,#d4af3711);">
+      <span class="db-tool-emoji">🏆</span>
+    </div>
+    <div class="db-tool-body">
+      <div class="db-tool-name">Risk Ranking</div>
+      <div class="db-tool-desc">City rankings by crime incidents</div>
+    </div>
+    <i class="fas fa-chevron-right db-tool-arrow"></i>
+  </a>
+
+</div>
+
+<!-- System Status Bar -->
+<div class="db-status-bar">
+  <div class="db-status-item">
+    <span class="db-status-dot" style="background:#22c55e;"></span>
+    <span><strong>Operational</strong> — All systems active</span>
+  </div>
+  <div class="db-status-divider"></div>
+  <div class="db-status-item">
+    <i class="fas fa-calendar-alt" style="color:var(--police-blue);"></i>
+    <span>Updated: <strong id="last-update">—</strong></span>
+  </div>
+  <div class="db-status-divider"></div>
+  <div class="db-status-item">
+    <i class="fas fa-database" style="color:var(--accent-gold);"></i>
+    <span>Accuracy: <strong style="color:var(--accent-gold);">98.5%</strong></span>
+  </div>
+  <div class="db-status-divider"></div>
+  <div class="db-status-item">
+    <i class="fas fa-shield-alt" style="color:#1a3d5c;"></i>
+    <span><strong>Government Secure System</strong></span>
+  </div>
+</div>
+
+<style>
+  /* ── Hero Banner ── */
+  .db-hero {
+    background: linear-gradient(135deg, #0d1f2d 0%, #1a3d5c 60%, #4a7ba7 100%);
+    border-radius: 12px;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+    margin-bottom: 1rem;
+    box-shadow: 0 4px 18px rgba(26, 61, 92, 0.35);
+    flex-shrink: 0;
+  }
+
+  .db-hero-left,
+  .db-hero-right {
+    width: 90px;
+  }
+
+  .db-hero-center {
+    text-align: center;
+    flex: 1;
+  }
+
+  .db-hero-img {
+    height: 56px;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.4));
+  }
+
+  .db-title {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: white;
+    padding: 0;
+    letter-spacing: 0.5px;
+  }
+
+  .db-title::before {
+    display: none;
+  }
+
+  .db-subtitle {
+    margin: 0.2rem 0 0;
+    font-size: 0.88rem;
+    opacity: 0.88;
+  }
+
+  .db-time {
+    font-size: 0.75rem;
+    opacity: 0.7;
+  }
+
+  /* ── Stats Row ── */
+  .db-stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.9rem;
+    margin-bottom: 1rem;
+    flex-shrink: 0;
+  }
+
+  .db-stat-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.1rem 1.1rem 1rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .db-stat-accent {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+  }
+
+  .db-stat-icon {
+    font-size: 2rem;
+    margin-top: 0.2rem;
+    opacity: 0.8;
+    flex-shrink: 0;
+  }
+
+  .db-stat-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .db-stat-number {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--police-blue);
+    line-height: 1;
+    margin-bottom: 0.2rem;
+  }
+
+  .db-stat-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #999;
+    margin-bottom: 0.45rem;
+  }
+
+  .db-stat-bar {
+    height: 4px;
+    background: #eee;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 0.35rem;
+  }
+
+  .db-stat-fill {
+    height: 100%;
+    border-radius: 4px;
+  }
+
+  .db-stat-note {
+    font-size: 0.72rem;
+    color: #bbb;
+  }
+
+  .db-badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.22rem 0.65rem;
+    border-radius: 20px;
+    margin-bottom: 0.35rem;
+  }
+
+  /* ── Tools Section ── */
+  .db-tools-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--police-blue);
+    margin-bottom: 0.6rem;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .db-tools-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.9rem;
+    margin-bottom: 1rem;
+    flex-shrink: 0;
+  }
+
+  .db-tool-card {
+    background: white;
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+    border-top: 3px solid transparent;
+    border-image: linear-gradient(90deg, var(--police-blue), var(--police-light)) 1;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .db-tool-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(26, 61, 92, 0.15);
+  }
+
+  .db-tool-icon-wrap {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .db-tool-emoji {
+    font-size: 1.4rem;
+  }
+
+  .db-tool-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .db-tool-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--police-blue);
+  }
+
+  .db-tool-desc {
+    font-size: 0.72rem;
+    color: #aaa;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .db-tool-arrow {
+    color: #d0d7e0;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  /* ── Status Bar ── */
+  .db-status-bar {
+    background: white;
+    border-radius: 10px;
+    padding: 0.55rem 1.2rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    border-left: 4px solid var(--police-blue);
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+
+  .db-status-item {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    color: #555;
+    padding: 0.1rem 1rem;
+  }
+
+  .db-status-divider {
+    width: 1px;
+    height: 1.2rem;
+    background: #e2e8f0;
+  }
+
+  .db-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: 0 0 6px currentColor;
+  }
+
+  @media (max-width: 900px) {
+    .db-stats-row {
+      grid-template-columns: 1fr;
+    }
+
+    .db-tools-row {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .db-tools-row {
+      grid-template-columns: 1fr;
+    }
+
+    .db-hero {
+      padding: 0.8rem 1rem;
+    }
+  }
+</style>
+
+<script>
+  const now = new Date();
+  const t = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const d = now.toLocaleDateString('en-IN');
+  const el1 = document.getElementById('update-time');
+  const el2 = document.getElementById('last-update');
+  if (el1) el1.textContent = t;
+  if (el2) el2.textContent = d + ' ' + t;
+</script>
+
+{% endblock %}

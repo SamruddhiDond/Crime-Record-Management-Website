@@ -1,0 +1,411 @@
+/* ================================================================
+   Smart Crime System — Government Police Department Theme
+   Clean, Professional, Minimal
+   ================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --police-blue: #1a3d5c;
+    --police-dark: #0d1f2d;
+    --police-light: #4a7ba7;
+    --accent-gold: #d4af37;
+    --danger-red: #dc3545;
+    --font: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* ── Reset & Base ── */
+html {
+    height: 100%;
+}
+
+body {
+    font-family: var(--font);
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    margin: 0;
+}
+
+/* ── Government Top Banner ── */
+.gov-top-banner {
+    background: linear-gradient(90deg, var(--police-dark) 0%, var(--police-blue) 50%, var(--police-dark) 100%);
+    border-bottom: 2px solid var(--accent-gold);
+    padding: 0.55rem 1.5rem;
+    flex-shrink: 0;
+}
+
+.gov-banner-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.gov-banner-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.gov-badge-img {
+    height: 32px;
+    filter: brightness(0) invert(1) opacity(0.9);
+}
+
+.gov-banner-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.gov-banner-title {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--accent-gold);
+    letter-spacing: 1.5px;
+}
+
+.gov-banner-sub {
+    font-size: 0.65rem;
+    color: rgba(255, 255, 255, 0.6);
+    letter-spacing: 0.3px;
+}
+
+.gov-secure-tag {
+    background: rgba(212, 175, 55, 0.12);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    color: var(--accent-gold);
+    border-radius: 20px;
+    padding: 0.2rem 0.65rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ── Navbar ── */
+.gov-navbar {
+    background: linear-gradient(90deg, var(--police-dark) 0%, var(--police-blue) 100%);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    border-bottom: 2px solid rgba(212, 175, 55, 0.4);
+    flex-shrink: 0;
+    padding: 0.4rem 1rem;
+}
+
+.gov-brand {
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--accent-gold) !important;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-weight: 500;
+    font-size: 0.85rem;
+    margin: 0 2px;
+    padding: 0.4rem 0.7rem !important;
+    border-radius: 6px;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white !important;
+}
+
+.nav-role-badge {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.nav-role-badge.citizen {
+    background: rgba(74, 123, 167, 0.2);
+    color: #7eb8e8;
+    border: 1px solid rgba(74, 123, 167, 0.3);
+}
+
+.nav-role-badge.police {
+    background: rgba(212, 175, 55, 0.15);
+    color: var(--accent-gold);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+.nav-user {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.nav-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--accent-gold);
+    color: var(--police-dark);
+    font-size: 0.75rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gov-dropdown {
+    border: 1px solid #e8edf2;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    padding: 0.4rem;
+}
+
+.gov-dropdown .dropdown-item {
+    border-radius: 6px;
+    font-size: 0.85rem;
+    padding: 0.5rem 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.gov-dropdown .dropdown-item:hover {
+    background: #f0f4f8;
+    color: var(--police-blue);
+}
+
+/* ── Main Container ── */
+.gov-main {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    padding: 1rem !important;
+    margin: 0.6rem auto !important;
+    flex: 1 1 auto;
+    overflow-y: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    width: calc(100% - 2rem);
+    max-width: 1400px;
+}
+
+/* ── Footer ── */
+.gov-footer {
+    flex-shrink: 0;
+    background: linear-gradient(90deg, var(--police-dark), var(--police-blue));
+    border-top: 2px solid rgba(212, 175, 55, 0.3);
+    padding: 0.5rem 1.5rem;
+}
+
+.gov-footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.gov-footer-right {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+/* ── Alerts ── */
+.gov-alert {
+    font-size: 0.85rem;
+    border-left: 4px solid;
+    border-radius: 8px;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+/* ── Buttons ── */
+.btn-primary {
+    background: linear-gradient(90deg, var(--police-blue), var(--police-light));
+    border: none;
+    font-weight: 600;
+    transition: all 0.25s;
+    font-size: 0.88rem;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(90deg, var(--police-dark), var(--police-blue));
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(26, 61, 92, 0.3);
+}
+
+/* ── Cards ── */
+.card {
+    border: 1px solid #e8edf2;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    transition: all 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(26, 61, 92, 0.12);
+}
+
+.card-header {
+    background: linear-gradient(90deg, var(--police-blue), var(--police-light));
+    color: white;
+    font-weight: 700;
+    border: none;
+    border-radius: 10px 10px 0 0 !important;
+}
+
+/* ── Forms ── */
+.form-control,
+.form-select {
+    border: 1.5px solid #dde3ea;
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.88rem;
+    transition: border-color 0.2s;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--police-blue);
+    box-shadow: 0 0 0 3px rgba(26, 61, 92, 0.1);
+}
+
+.form-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #0d1f2d;
+}
+
+/* ── Tables ── */
+.table thead th {
+    background: linear-gradient(90deg, var(--police-blue), var(--police-light));
+    color: white;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border: none;
+}
+
+.table tbody tr:hover {
+    background: #f5f8fc;
+}
+
+/* ── Gov Badge ── */
+.gov-badge {
+    background: linear-gradient(90deg, var(--police-blue), var(--police-light));
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    display: inline-block;
+}
+
+/* ── Headings ── */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--police-blue);
+    font-weight: 700;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+
+    html,
+    body {
+        height: auto;
+        overflow: auto;
+    }
+
+    .gov-main {
+        border-radius: 8px;
+        padding: 0.75rem !important;
+        flex: none;
+        overflow-y: visible;
+        margin: 0.5rem !important;
+        width: calc(100% - 1rem);
+    }
+
+    .gov-top-banner {
+        padding: 0.4rem 1rem;
+    }
+
+    .gov-banner-sub {
+        display: none;
+    }
+}
+/* ── LAYOUT SIZING FIXES ── */
+.gov-main.container-fluid {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  max-width: 100% !important;
+}
+
+/* Dash layout: sidebar + main content */
+.dash-wrap {
+  display: flex !important;
+  min-height: calc(100vh - 96px) !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+.dash-sidebar {
+  width: 220px !important;
+  min-width: 200px !important;
+  flex-shrink: 0 !important;
+  position: sticky !important;
+  top: 96px !important;
+  height: calc(100vh - 96px) !important;
+  overflow-y: auto !important;
+}
+
+.dash-main {
+  flex: 1 !important;
+  min-width: 0 !important;
+  overflow-y: auto !important;
+  padding: 1.5rem !important;
+}
+
+/* Station grid and filter chips */
+.stations-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)) !important;
+  gap: 1rem !important;
+}
+
+/* Better heights for auth pages */
+.auth-layout {
+  display: flex !important;
+  min-height: calc(100vh - 96px) !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+/* Responsive: stack sidebar on small screens */
+@media (max-width: 900px) {
+  .dash-wrap { flex-direction: column; }
+  .dash-sidebar { width: 100% !important; position: static !important; height: auto !important; }
+  .dash-main { padding: 1rem !important; }
+}

@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="signup-wrapper">
+  <!-- Left Sidebar -->
+  <div class="signup-left">
+    <img src="{% static 'images/police-car.svg' %}" alt="Police Car" style="height:120px;">
+    <h2>Secure Access</h2>
+    <ul class="signup-features">
+      <li><i class="fas fa-shield-alt"></i> Protected Login</li>
+      <li><i class="fas fa-road"></i> Full Dashboard</li>
+      <li><i class="fas fa-badge"></i> Official Access</li>
+    </ul>
+  </div>
+
+  <!-- Right Side -->
+  <div class="signup-right">
+    <div class="auth-card">
+      <h3>Create Account</h3>
+
+      {% if form.non_field_errors %}
+      <div class="alert alert-danger">
+        {% for error in form.non_field_errors %}
+          {{ error }}<br>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <form method="post">
+        {% csrf_token %}
+
+        <!-- Username -->
+        <div class="mb-3">
+          <label>Username</label>
+          <input type="text" name="username" required
+                 class="form-control"
+                 value="{{ form.username.value|default_if_none:'' }}">
+        </div>
+
+        <!-- Password -->
+        <div class="mb-3">
+          <label>Password</label>
+          <input type="password" name="password1" required class="form-control">
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="mb-3">
+          <label>Confirm Password</label>
+          <input type="password" name="password2" required class="form-control">
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+          Create Account
+        </button>
+      </form>
+
+      <div class="mt-3 text-center">
+        Already have account?
+        <a href="{% url 'dashboard:login' %}">Login</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load dict_extras %}
+{% block content %}
+<h3>Patrol Route Suggestion</h3>
+<p>{{ explanation }}</p>
+
+<h5>Suggested Patrol Order</h5>
+<ol>
+  {% for city in path %}
+  <li>{{ city }} (incidents: {{ counts|get_item:city }})</li>
+  {% endfor %}
+  {% if not path %}
+  <li>No data available</li>
+  {% endif %}
+</ol>
+
+{% endblock %}

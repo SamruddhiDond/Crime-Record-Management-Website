@@ -1,0 +1,508 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="auth-layout">
+    <!-- Left Branding Panel -->
+    <div class="auth-left police-theme d-none d-lg-flex">
+        <div class="auth-left-content">
+            <div class="auth-left-icon police-icon"><i class="fas fa-id-badge"></i></div>
+            <h2>Officer Registration</h2>
+            <p>Register your official Police Department account to access the intelligence system.</p>
+
+            <div class="signup-benefits">
+                <div class="benefit-item">
+                    <div class="benefit-num">01</div>
+                    <div><strong>Unique Police ID</strong><br><small>Linked to your department credentials</small></div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-num">02</div>
+                    <div><strong>Full System Access</strong><br><small>Heatmaps, analytics & patrol tools</small></div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-num">03</div>
+                    <div><strong>Manage Reports</strong><br><small>Investigate & update case statuses</small></div>
+                </div>
+            </div>
+
+            <div class="auth-switch-hint">
+                Already registered? <a href="{% url 'dashboard:police_login' %}">Sign In →</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Form Panel -->
+    <div class="auth-right">
+        <div class="auth-card signup-card">
+            <div class="auth-card-header">
+                <div class="auth-card-badge police-badge"><i class="fas fa-user-shield"></i> Police Officer</div>
+                <h3>Officer Registration</h3>
+                <p>Enter your official department details</p>
+            </div>
+
+            {% if messages %}
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags|default:'info' }} alert-sm">
+                <i class="fas fa-exclamation-circle"></i> {{ message }}
+            </div>
+            {% endfor %}
+            {% endif %}
+
+            <form method="post" class="auth-form">
+                {% csrf_token %}
+
+                <div class="signup-row">
+                    <div class="form-group-gov">
+                        <label><i class="fas fa-user"></i> First Name *</label>
+                        <input type="text" name="first_name" class="form-control" placeholder="First name" required>
+                    </div>
+                    <div class="form-group-gov">
+                        <label><i class="fas fa-user"></i> Last Name</label>
+                        <input type="text" name="last_name" class="form-control" placeholder="Last name">
+                    </div>
+                </div>
+
+                <div class="signup-row">
+                    <div class="form-group-gov">
+                        <label><i class="fas fa-id-badge"></i> Police ID *</label>
+                        <input type="text" name="police_id" class="form-control" placeholder="e.g. POL-12345" required>
+                    </div>
+                    <div class="form-group-gov">
+                        <label><i class="fas fa-award"></i> Badge Number</label>
+                        <input type="text" name="badge_number" class="form-control" placeholder="Badge #">
+                    </div>
+                </div>
+
+                <div class="form-group-gov">
+                    <label><i class="fas fa-building"></i> Department</label>
+                    <input type="text" name="department" class="form-control" placeholder="Your department / station">
+                </div>
+
+                <div class="form-group-gov">
+                    <label><i class="fas fa-at"></i> Username *</label>
+                    <input type="text" name="username" class="form-control" placeholder="Choose a username" required>
+                </div>
+
+                <div class="signup-row">
+                    <div class="form-group-gov">
+                        <label><i class="fas fa-lock"></i> Password *</label>
+                        <div class="pw-wrap">
+                            <input type="password" name="password1" id="pw1" class="form-control"
+                                placeholder="Min. 8 characters" required>
+                            <button type="button" class="pw-toggle" onclick="togglePwd('pw1',this)"><i
+                                    class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="form-group-gov">
+                        <label><i class="fas fa-lock"></i> Confirm *</label>
+                        <div class="pw-wrap">
+                            <input type="password" name="password2" id="pw2" class="form-control"
+                                placeholder="Repeat password" required>
+                            <button type="button" class="pw-toggle" onclick="togglePwd('pw2',this)"><i
+                                    class="fas fa-eye"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-check-gov">
+                    <input type="checkbox" id="agreeTerms" required class="form-check-input">
+                    <label for="agreeTerms">I certify that I am an authorized police personnel and the information
+                        provided is accurate</label>
+                </div>
+
+                <button type="submit" class="btn-gov-primary police-btn">
+                    <i class="fas fa-id-badge"></i> Register Officer Account
+                </button>
+            </form>
+
+            <div class="auth-divider"><span>OR</span></div>
+            <div class="auth-footer-links police-links">
+                <p>Already registered? <a href="{% url 'dashboard:police_login' %}">Login here →</a></p>
+                <p>Are you a citizen? <a href="{% url 'dashboard:citizen_signup' %}">Citizen Registration →</a></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    main.gov-main {
+        padding: 0 !important;
+        max-width: 100% !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        overflow: hidden !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+
+    .auth-layout {
+        display: flex;
+        flex: 1;
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .auth-left {
+        flex: 0.8;
+        color: white;
+        padding: 2.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .auth-left.police-theme {
+        background: linear-gradient(160deg, #2d2000 0%, #4a3800 60%, #1a1400 100%);
+    }
+
+    .auth-left-content {
+        max-width: 300px;
+    }
+
+    .auth-left-icon {
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        background: rgba(212, 175, 55, 0.15);
+        border: 2px solid rgba(212, 175, 55, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.6rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .auth-left-icon.police-icon {
+        color: #d4af37;
+    }
+
+    .auth-left h2 {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: white;
+    }
+
+    .auth-left p {
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.65);
+        margin-bottom: 1.8rem;
+        line-height: 1.6;
+    }
+
+    .signup-benefits {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-bottom: 1.8rem;
+    }
+
+    .benefit-item {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+    }
+
+    .benefit-num {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        background: rgba(212, 175, 55, 0.2);
+        border: 1px solid rgba(212, 175, 55, 0.3);
+        color: #d4af37;
+        font-size: 0.75rem;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .benefit-item strong {
+        font-size: 0.83rem;
+        color: white;
+    }
+
+    .benefit-item small {
+        font-size: 0.72rem;
+        color: rgba(255, 255, 255, 0.5);
+    }
+
+    .auth-switch-hint {
+        font-size: 0.8rem;
+        color: rgba(255, 255, 255, 0.5);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 1rem;
+    }
+
+    .auth-switch-hint a {
+        color: #d4af37;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .auth-right {
+        flex: 1;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 1.5rem;
+        background: linear-gradient(135deg, #f8fafc, #e8eef4);
+        overflow-y: auto;
+    }
+
+    .auth-card {
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        padding: 2rem;
+        max-width: 520px;
+        width: 100%;
+        animation: slideUp 0.35s ease;
+    }
+
+    .signup-card {
+        align-self: flex-start;
+    }
+
+    @keyframes slideUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px)
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0)
+        }
+    }
+
+    .auth-card-header {
+        text-align: center;
+        margin-bottom: 1.4rem;
+    }
+
+    .auth-card-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.3rem 0.9rem;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        margin-bottom: 0.7rem;
+    }
+
+    .police-badge {
+        background: #fdf8e1;
+        color: #8b6914;
+    }
+
+    .auth-card-header h3 {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: #0d1f2d;
+        margin: 0 0 0.2rem;
+    }
+
+    .auth-card-header p {
+        font-size: 0.82rem;
+        color: #888;
+        margin: 0;
+    }
+
+    .signup-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+    }
+
+    .form-group-gov {
+        margin-bottom: 0.85rem;
+    }
+
+    .form-group-gov label {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #0d1f2d;
+        margin-bottom: 0.3rem;
+    }
+
+    .form-group-gov label i {
+        color: #8b6914;
+        margin-right: 0.25rem;
+        font-size: 0.75rem;
+    }
+
+    .pw-wrap {
+        position: relative;
+    }
+
+    .pw-wrap .form-control {
+        padding-right: 38px;
+        border: 1.5px solid #dde3ea;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        height: 40px;
+        transition: border-color 0.2s;
+    }
+
+    .pw-wrap .form-control:focus {
+        border-color: #d4af37;
+        box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        outline: none;
+    }
+
+    .form-group-gov .form-control {
+        border: 1.5px solid #dde3ea;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        height: 40px;
+        padding: 0.4rem 0.75rem;
+        transition: border-color 0.2s;
+    }
+
+    .form-group-gov .form-control:focus {
+        border-color: #d4af37;
+        box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.1);
+        outline: none;
+    }
+
+    .pw-toggle {
+        position: absolute;
+        right: 9px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: #9aa5b8;
+        font-size: 0.8rem;
+        padding: 0;
+    }
+
+    .pw-toggle:hover {
+        color: #8b6914;
+    }
+
+    .form-check-gov {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+        font-size: 0.78rem;
+        color: #666;
+        line-height: 1.4;
+    }
+
+    .form-check-gov input {
+        width: 16px;
+        height: 16px;
+        accent-color: #d4af37;
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    .btn-gov-primary {
+        width: 100%;
+        padding: 0.7rem;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.92rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.25s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    .police-btn {
+        background: linear-gradient(90deg, #8b6914, #d4af37);
+        color: white;
+    }
+
+    .police-btn:hover {
+        background: linear-gradient(90deg, #6b5010, #b8960a);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(212, 175, 55, 0.35);
+    }
+
+    .auth-divider {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin: 1rem 0;
+        color: #ccc;
+        font-size: 0.75rem;
+    }
+
+    .auth-divider::before,
+    .auth-divider::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: #e8edf2;
+    }
+
+    .auth-footer-links {
+        text-align: center;
+        font-size: 0.8rem;
+        color: #888;
+    }
+
+    .auth-footer-links p {
+        margin-bottom: 0.25rem;
+    }
+
+    .auth-footer-links.police-links a {
+        color: #8b6914;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .auth-footer-links a:hover {
+        text-decoration: underline;
+    }
+
+    .alert-sm {
+        font-size: 0.82rem;
+        padding: 0.5rem 0.75rem;
+        margin-bottom: 0.85rem;
+    }
+
+    @media (max-width:1024px) {
+        main.gov-main {
+            overflow-y: auto !important;
+        }
+
+        .auth-layout {
+            flex-direction: column;
+            height: auto;
+            overflow: visible;
+        }
+
+        .auth-right {
+            padding: 1rem;
+            align-items: stretch;
+        }
+    }
+
+    @media (max-width:500px) {
+        .signup-row {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+<script>
+    function togglePwd(id, btn) {
+        const inp = document.getElementById(id);
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+        btn.innerHTML = inp.type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+    }
+</script>
+{% endblock %}

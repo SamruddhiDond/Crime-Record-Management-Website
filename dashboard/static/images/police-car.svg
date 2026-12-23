@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150">
+  <defs>
+    <linearGradient id="carGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a3d5c;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0d1f2d;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Car body -->
+  <rect x="30" y="50" width="240" height="50" rx="15" fill="url(#carGrad)" stroke="#d4af37" stroke-width="2"/>
+  
+  <!-- Cabin -->
+  <rect x="50" y="30" width="80" height="25" rx="8" fill="#1a3d5c" stroke="#d4af37" stroke-width="1"/>
+  
+  <!-- Light bar -->
+  <rect x="200" y="25" width="50" height="8" rx="4" fill="#ff4444" stroke="#d4af37" stroke-width="1"/>
+  <circle cx="210" cy="29" r="3" fill="#ffaa00"/>
+  <circle cx="225" cy="29" r="3" fill="#ff4444"/>
+  
+  <!-- Door line -->
+  <line x1="120" y1="50" x2="120" y2="100" stroke="#d4af37" stroke-width="1"/>
+  
+  <!-- Windows -->
+  <circle cx="70" cy="40" r="8" fill="#87ceeb" opacity="0.7"/>
+  <rect x="150" y="35" width="25" height="15" rx="3" fill="#87ceeb" opacity="0.7"/>
+  
+  <!-- Wheels -->
+  <circle cx="60" cy="105" r="15" fill="#333" stroke="#d4af37" stroke-width="2"/>
+  <circle cx="60" cy="105" r="8" fill="#555"/>
+  
+  <circle cx="240" cy="105" r="15" fill="#333" stroke="#d4af37" stroke-width="2"/>
+  <circle cx="240" cy="105" r="8" fill="#555"/>
+  
+  <!-- Badge on side -->
+  <text x="150" y="85" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#d4af37">POLICE</text>
+</svg>

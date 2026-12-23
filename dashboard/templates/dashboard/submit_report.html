@@ -1,0 +1,275 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="rep-layout">
+    <div class="rep-card">
+        <!-- Header -->
+        <div class="rep-header">
+            <div class="rep-header-left">
+                <div class="rep-icon"><i class="fas fa-file-alt"></i></div>
+                <div>
+                    <h3 class="rep-title">Submit Crime Report</h3>
+                    <p class="rep-subtitle">Your report will be reviewed by authorized officers</p>
+                </div>
+            </div>
+            <a href="{% url 'dashboard:index' %}" class="rep-back"><i class="fas fa-arrow-left"></i> Back</a>
+        </div>
+
+        {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags|default:'info' }}" style="font-size:0.83rem;margin-bottom:1rem;">
+            <i class="fas fa-exclamation-circle"></i> {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+
+        <form method="post" class="rep-form">
+            {% csrf_token %}
+
+            <!-- Report Title -->
+            <div class="rep-group">
+                <label><i class="fas fa-heading"></i> Report Title *</label>
+                <input type="text" name="title" class="form-control" placeholder="Brief title of the incident" required
+                    maxlength="200">
+            </div>
+
+            <!-- Crime Type -->
+            <div class="rep-row">
+                <div class="rep-group">
+                    <label><i class="fas fa-tag"></i> Crime Type *</label>
+                    <select name="crime_type" class="form-control" required>
+                        {% for val, label in crime_types %}
+                        <option value="{{ val }}">{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="rep-group">
+                    <label><i class="fas fa-calendar"></i> Date of Incident *</label>
+                    <input type="date" name="date_of_incident" class="form-control" required max="{% now 'Y-m-d' %}">
+                </div>
+            </div>
+
+            <!-- Location & City -->
+            <div class="rep-row">
+                <div class="rep-group">
+                    <label><i class="fas fa-map-marker-alt"></i> Location / Address *</label>
+                    <input type="text" name="location" class="form-control" placeholder="Street, area, landmark"
+                        required>
+                </div>
+                <div class="rep-group">
+                    <label><i class="fas fa-city"></i> City *</label>
+                    <input type="text" name="city" class="form-control" placeholder="City name" required>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div class="rep-group">
+                <label><i class="fas fa-align-left"></i> Description *</label>
+                <textarea name="description" class="form-control" rows="4"
+                    placeholder="Describe the incident in detail — what happened, when, who was involved, etc." required
+                    style="resize:vertical;"></textarea>
+            </div>
+
+            <!-- Disclaimer -->
+            <div class="rep-disclaimer">
+                <i class="fas fa-info-circle"></i>
+                <small>By submitting, you confirm that this report is truthful. Filing a false report is a punishable
+                    offence. Your identity is kept confidential.</small>
+            </div>
+
+            <div class="rep-actions">
+                <a href="{% url 'dashboard:index' %}" class="rep-cancel">Cancel</a>
+                <button type="submit" class="rep-submit"><i class="fas fa-paper-plane"></i> Submit Report</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<style>
+    .rep-layout {
+        display: flex;
+        justify-content: center;
+        padding: 1rem;
+    }
+
+    .rep-card {
+        background: white;
+        border-radius: 14px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        padding: 1.75rem;
+        max-width: 660px;
+        width: 100%;
+    }
+
+    .rep-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #f0f4f8;
+    }
+
+    .rep-header-left {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+    }
+
+    .rep-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, #1a3d5c, #4a7ba7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.2rem;
+        flex-shrink: 0;
+    }
+
+    .rep-title {
+        margin: 0;
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: #0d1f2d;
+        padding: 0;
+    }
+
+    .rep-title::before {
+        display: none;
+    }
+
+    .rep-subtitle {
+        margin: 0;
+        font-size: 0.78rem;
+        color: #999;
+    }
+
+    .rep-back {
+        font-size: 0.82rem;
+        color: #1a3d5c;
+        text-decoration: none;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 0.35rem;
+    }
+
+    .rep-back:hover {
+        color: #d4af37;
+    }
+
+    .rep-group {
+        margin-bottom: 1rem;
+    }
+
+    .rep-group label {
+        display: block;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #0d1f2d;
+        margin-bottom: 0.35rem;
+    }
+
+    .rep-group label i {
+        color: #1a3d5c;
+        margin-right: 0.3rem;
+        font-size: 0.75rem;
+    }
+
+    .rep-group .form-control {
+        border: 1.5px solid #dde3ea;
+        border-radius: 8px;
+        font-size: 0.88rem;
+        padding: 0.5rem 0.75rem;
+        transition: border-color 0.2s;
+    }
+
+    .rep-group .form-control:focus {
+        border-color: #1a3d5c;
+        box-shadow: 0 0 0 3px rgba(26, 61, 92, 0.08);
+        outline: none;
+    }
+
+    .rep-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+    }
+
+    .rep-disclaimer {
+        display: flex;
+        gap: 0.5rem;
+        align-items: flex-start;
+        background: #f0f4f8;
+        border-radius: 8px;
+        padding: 0.75rem;
+        margin-bottom: 1.25rem;
+        border-left: 3px solid #1a3d5c;
+    }
+
+    .rep-disclaimer i {
+        color: #1a3d5c;
+        flex-shrink: 0;
+        margin-top: 2px;
+    }
+
+    .rep-disclaimer small {
+        font-size: 0.76rem;
+        color: #666;
+        line-height: 1.5;
+    }
+
+    .rep-actions {
+        display: flex;
+        gap: 0.75rem;
+        justify-content: flex-end;
+    }
+
+    .rep-cancel {
+        padding: 0.55rem 1.2rem;
+        border: 1.5px solid #e8edf2;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #888;
+        text-decoration: none;
+        transition: all 0.2s;
+    }
+
+    .rep-cancel:hover {
+        border-color: #1a3d5c;
+        color: #1a3d5c;
+    }
+
+    .rep-submit {
+        padding: 0.55rem 1.5rem;
+        background: linear-gradient(90deg, #1a3d5c, #4a7ba7);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.88rem;
+        font-weight: 700;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        transition: all 0.2s;
+    }
+
+    .rep-submit:hover {
+        background: linear-gradient(90deg, #0d1f2d, #1a3d5c);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(26, 61, 92, 0.3);
+    }
+
+    @media (max-width:600px) {
+        .rep-row {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
