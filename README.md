@@ -1,4 +1,4 @@
-# Smart-Crime-Management-System
+## Crime-Record-Management-Website
 
 A website to digitize crime record management. Officers can add, view, search, update and delete crime records online instead of using paper registers.
 
